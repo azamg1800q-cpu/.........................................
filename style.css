@@ -1,0 +1,287 @@
+:root {
+    --bg-dark-purple: #120024;
+    --bg-pink: #4a0e4e;
+    --accent-pink: #ff7eb3;
+    --accent-glow: rgba(255, 126, 179, 0.6);
+    --text-main: #ffffff;
+    --text-muted: #ffe6f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: radial-gradient(circle at center, var(--bg-pink) 0%, var(--bg-dark-purple) 100%);
+    color: var(--text-main);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    user-select: none; /* Make clicking feel like an app */
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.page.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    z-index: 10;
+}
+
+.page.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+    z-index: 1;
+}
+
+.hidden {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+.flex-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px var(--accent-glow);
+    padding: 0 20px;
+}
+
+.subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+}
+
+.glow-button {
+    background: linear-gradient(45deg, #ff758c, #ff7eb3);
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    box-shadow: 0 0 20px var(--accent-glow);
+    transition: all 0.3s ease;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.glow-button::after {
+    content: '';
+    position: absolute;
+    top: 0; 
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.glow-button:hover::after {
+    left: 150%;
+    transition: 0.7s;
+}
+
+.glow-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 0 30px #ff758c;
+}
+
+/* Animations Elements */
+.fade-in-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s forwards ease-out;
+}
+
+.delay-1 { animation-delay: 0.5s; }
+.delay-2 { animation-delay: 1.2s; }
+.delay-3 { animation-delay: 1.8s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page 2 Specific */
+#flower-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.instruction {
+    position: absolute;
+    top: 20%;
+    font-size: 1.5rem;
+    color: rgba(255,255,255,0.7);
+    animation: pulseText 2s infinite alternate;
+    pointer-events: none;
+    z-index: 3;
+    transition: opacity 1s ease;
+}
+
+@keyframes pulseText {
+    from { opacity: 0.4; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.05); text-shadow: 0 0 10px white; }
+}
+
+.next-btn-container {
+    position: absolute;
+    bottom: 10%;
+    z-index: 10;
+    transition: opacity 1s ease;
+}
+
+/* Interactivity (Roses) */
+.rose-container {
+    position: absolute;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.rose-bloom {
+    --scale: 1;
+    animation: bloom 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    filter: drop-shadow(0 0 15px rgba(255, 126, 179, 0.5));
+}
+
+@keyframes bloom {
+    0% { transform: scale(0); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: scale(var(--scale)); opacity: 1; }
+}
+
+/* Micro-animation (Sparkles) */
+.sparkle {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px white, 0 0 20px 2px var(--accent-pink);
+    opacity: 0;
+    animation: sparkleAnim 1.2s ease-in-out forwards;
+    pointer-events: none;
+}
+
+@keyframes sparkleAnim {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0); opacity: 0; }
+}
+
+
+/* Page 3 Specific */
+#hearts-canvas {
+    position: absolute;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.message-container {
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    max-width: 650px;
+    width: 90%;
+    z-index: 5;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2), 0 0 40px rgba(255, 126, 179, 0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease 0.5s, transform 1s ease 0.5s;
+}
+
+.page.is-active .message-container {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.romantic-font {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(3rem, 8vw, 4.5rem);
+    margin-bottom: 2rem;
+}
+
+.text-gradient {
+    background: linear-gradient(to right, #ff758c, #ff7eb3, #ffb3d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.editable-message {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    line-height: 1.8;
+    color: var(--text-main);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    outline: none;
+    padding: 1.5rem;
+    border: 1px dashed transparent;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+    cursor: text;
+}
+
+.editable-message:hover {
+    background: rgba(255,255,255,0.02);
+}
+
+.editable-message:focus {
+    border-color: rgba(255, 126, 179, 0.5);
+    background: rgba(0,0,0,0.2);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+}

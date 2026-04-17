@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Surprise</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Page 1: Landing -->
+        <section id="page1" class="page is-active">
+            <div class="content flex-col">
+                <h1 class="fade-in-up delay-1">Do you like surprises?</h1>
+                <p class="subtitle fade-in-up delay-2">I made something for you...</p>
+                <button id="btn-next-1" class="glow-button fade-in-up delay-3">Next ✨</button>
+            </div>
+        </section>
+
+        <!-- Page 2: Interactive Flowers -->
+        <section id="page2" class="page is-hidden">
+            <div id="flower-field"></div>
+            <div class="instruction fade-in-out">Click anywhere...</div>
+            <div class="next-btn-container hidden" id="btn-next-2-container">
+                <button id="btn-next-2" class="glow-button">Next ✨</button>
+            </div>
+        </section>
+
+        <!-- Page 3: Sweet Message -->
+        <section id="page3" class="page is-hidden">
+            <canvas id="hearts-canvas"></canvas>
+            <div class="message-container">
+                <h2 class="romantic-font text-gradient">Happy Birthday ❤️</h2>
+                <div class="editable-message" contenteditable="true" spellcheck="false">
+                    You are special to me in ways words can’t explain... <br><br>
+                    Every moment with you is a treasure, and I am so grateful to have you in my life. <br><br>
+                    Wishing you the most beautiful birthday!
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
